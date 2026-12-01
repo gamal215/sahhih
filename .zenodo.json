@@ -1,0 +1,15 @@
+{
+  "title": "sahhih: a rule-based Arabic spelling corrector",
+  "upload_type": "software",
+  "description": "<p>Rule-based Arabic spelling corrector that runs in the browser and explains every correction.</p><p>Written by Gamal Ayman with AI assistance. Tested with the automated tests in the repository. No independent human review yet.</p>",
+  "creators": [
+    {
+      "name": "Ayman, Gamal",
+      "orcid": "0009-0009-6853-7174"
+    }
+  ],
+  "license": "Apache-2.0",
+  "access_right": "open",
+  "version": "0.2.0",
+  "language": "eng"
+}
