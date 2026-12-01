@@ -1,0 +1,13 @@
+sahhih (صحّح)
+Copyright 2026 جمال أيمن (Gamal Ayman)
+
+This product includes software developed by Gamal Ayman.
+
+The Arabic spelling rules implemented here follow classical Arabic orthography
+as taught in Egyptian and wider Arabic school curricula: hamza seat selection by
+vowel strength, hamzat al-wasl, ta marbuta, alif maqsura, and Arabic punctuation.
+
+The list of common misspellings in src/index.js was curated by the author from
+common Arabic spelling errors described in published Arabic teaching material,
+including the Arabic Wikipedia article "خطأ إملائي" (CC BY-SA). Individual
+word pairs are not copyrightable; no article text is reproduced here.
