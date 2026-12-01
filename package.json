@@ -1,0 +1,25 @@
+{
+  "name": "sahhih",
+  "version": "0.2.0",
+  "description": "Rule-based Arabic spelling corrector that runs in the browser and explains every correction",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./src/index.js",
+  "module": "./dist/sahhih.mjs",
+  "browser": "./dist/sahhih.js",
+  "exports": {
+    ".": {
+      "import": "./src/index.js",
+      "default": "./dist/sahhih.mjs"
+    }
+  },
+  "files": ["src", "dist", "demo", "README.md", "LICENSE", "NOTICE", "CITATION.cff"],
+  "scripts": {
+    "test": "node test/test.mjs",
+    "measure": "node test/measure.mjs",
+    "build": "esbuild src/index.js --bundle --minify --format=iife --global-name=sahhih --outfile=dist/sahhih.js && esbuild src/index.js --bundle --minify --format=esm --outfile=dist/sahhih.mjs"
+  },
+  "keywords": ["arabic", "spelling", "orthography", "hamza", "proofreading", "offline"],
+  "author": "جمال أيمن (Gamal Ayman)",
+  "devDependencies": { "esbuild": "^0.28.2" }
+}
