@@ -15,6 +15,7 @@ type: software
 license: Apache-2.0
 repository-code: "https://github.com/gamal215/sahhih"
 version: 0.2.0
+doi: 10.5281/zenodo.24714653
 date-released: "2026-12-01"
 keywords:
   - arabic
