@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صحّح — مصحح إملائي عربي</title>
+<style>
+  :root{
+    --bg:#fbfaf7; --ink:#1f1d1a; --muted:#6b6660; --line:#e4e0d8;
+    --card:#fff; --accent:#1d6b4f; --accent-soft:#e8f1ec; --warn:#8a5a1a; --warn-soft:#fbf1e2;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI","Noto Naskh Arabic","Traditional Arabic",Tahoma,system-ui,sans-serif;
+    font-size:17px; line-height:1.85;
+  }
+  main{max-width:760px; margin:0 auto; padding:28px 18px 64px}
+  h1{font-size:1.7rem; margin:0 0 4px; font-weight:700}
+  .sub{color:var(--muted); font-size:.95rem; margin:0 0 22px}
+  .tabs{display:flex; gap:6px; border-bottom:1px solid var(--line); margin-bottom:20px}
+  .tab{
+    background:none; border:none; border-bottom:2px solid transparent; padding:10px 14px;
+    font:inherit; color:var(--muted); cursor:pointer; margin-bottom:-1px;
+  }
+  .tab[aria-selected="true"]{color:var(--ink); border-bottom-color:var(--accent); font-weight:600}
+  textarea{
+    width:100%; min-height:190px; padding:16px; border:1px solid var(--line); border-radius:10px;
+    background:var(--card); color:var(--ink); font:inherit; line-height:2; resize:vertical;
+  }
+  textarea:focus{outline:2px solid var(--accent-soft); border-color:var(--accent)}
+  .bar{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:12px 0 18px}
+  button.act{
+    font:inherit; padding:9px 16px; border-radius:8px; border:1px solid var(--accent);
+    background:var(--accent); color:#fff; cursor:pointer;
+  }
+  button.ghost{
+    font:inherit; padding:9px 16px; border-radius:8px; border:1px solid var(--line);
+    background:var(--card); color:var(--ink); cursor:pointer;
+  }
+  .count{color:var(--muted); font-size:.9rem; margin-inline-start:auto}
+  .issue{
+    background:var(--card); border:1px solid var(--line); border-radius:10px;
+    padding:12px 14px; margin-bottom:10px;
+  }
+  .issue.review{background:var(--warn-soft); border-color:#eeddc2}
+  .pair{font-size:1.05rem; margin-bottom:4px}
+  .bad{color:#9b3b2f; text-decoration:line-through}
+  .good{color:var(--accent); font-weight:600}
+  .meta{font-size:.85rem; color:var(--muted)}
+  .meta b{font-weight:600; color:var(--ink)}
+  .tag{
+    display:inline-block; font-size:.75rem; padding:1px 8px; border-radius:999px;
+    background:var(--accent-soft); color:var(--accent); margin-inline-start:6px;
+  }
+  .issue.review .tag{background:#f3e2c6; color:var(--warn)}
+  .empty{color:var(--muted); padding:18px 0}
+  h2{font-size:1.15rem; margin:28px 0 10px}
+  .rule{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-bottom:12px}
+  .rule h3{margin:0 0 6px; font-size:1.02rem}
+  .rule .group{font-size:.78rem; color:var(--muted); margin-inline-start:8px; font-weight:400}
+  .rule p{margin:0 0 10px; color:#3a3733}
+  .ex{font-size:.9rem; color:var(--muted); margin:2px 0}
+  .ex .bad{text-decoration:none; color:#9b3b2f}
+  .hidden{display:none}
+  footer{color:var(--muted); font-size:.82rem; margin-top:34px; border-top:1px solid var(--line); padding-top:14px}
+</style>
+</head>
+<body>
+<main>
+  <h1>صحّح</h1>
+  <p class="sub">مصحح إملائي عربي يعمل داخل المتصفح، بلا خادم ولا حساب. كل تصحيح يذكر قاعدته وسببها.</p>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-tab="check">تصحيح نص</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="book">دليل القواعد</button>
+  </div>
+
+  <section id="check">
+    <textarea id="input" spellcheck="false">ذهبة الطالب الى المدرسه , وقال انه قرأة الدرس? وكان سعيدا جدا بهاذا الامتحان .</textarea>
+    <div class="bar">
+      <button class="act" id="apply">صحّح النص</button>
+      <button class="ghost" id="applyAll">صحّح مع ما يحتاج مراجعة</button>
+      <button class="ghost" id="reset">أعِد المثال</button>
+      <span class="count" id="count"></span>
+    </div>
+    <div id="issues"></div>
+  </section>
+
+  <section id="book" class="hidden"></section>
+
+  <footer>
+    يعمل بلا شبكة. القاموس المُنتقى صغير عن قصد، وما لا يعرفه المصحح لا يخمّنه.
+  </footer>
+</main>
+
+<script src="../dist/sahhih.js"></script>
+<script>
+(function () {
+  var input = document.getElementById('input');
+  var issuesBox = document.getElementById('issues');
+  var count = document.getElementById('count');
+  var SAMPLE = input.value;
+  var sh = window.sahhih;
+
+  function render() {
+    var text = input.value;
+    var r = sh.check(text);
+    count.textContent = r.words + ' كلمة · ' + r.fixes + ' تصحيح · ' + r.review + ' للمراجعة';
+    if (!r.issues.length) {
+      issuesBox.innerHTML = '<p class="empty">لا شيء لتصحيحه في هذا النص.</p>';
+      return;
+    }
+    issuesBox.innerHTML = r.issues.map(function (it) {
+      var esc = function (s) { return s.replace(/[&<>]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]; }); };
+      return '<div class="issue' + (it.review ? ' review' : '') + '">' +
+        '<div class="pair"><span class="bad">' + esc(it.original) + '</span> ← <span class="good">' + esc(it.suggestion) + '</span>' +
+        '<span class="tag">' + esc(it.rule) + (it.review ? ' · للمراجعة' : '') + '</span></div>' +
+        '<div class="meta"><b>السبب:</b> ' + esc(it.reason) + '</div>' +
+        '</div>';
+    }).join('');
+  }
+
+  document.getElementById('apply').onclick = function () { input.value = sh.fix(input.value).text; render(); };
+  document.getElementById('applyAll').onclick = function () { input.value = sh.fix(input.value, { review: true }).text; render(); };
+  document.getElementById('reset').onclick = function () { input.value = SAMPLE; render(); };
+
+  var timer;
+  input.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(render, 150); });
+
+  // دليل القواعد
+  var book = document.getElementById('book');
+  var esc = function (s) { return String(s).replace(/[&<>]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]; }); };
+  book.innerHTML = '<p class="sub">كل قاعدة يعرفها المصحح، بسبتها وأمثلتها. والأمثلة مأخوذة من القاموس نفسه، فالدليل لا ينفصل عن الكود.</p>' +
+    sh.rulebook().map(function (r) {
+      return '<div class="rule"><h3>' + esc(r.title) + '<span class="group">' + esc(r.group) + '</span></h3>' +
+        '<p>' + esc(r.body) + '</p>' +
+        r.examples.map(function (e) {
+          return '<div class="ex"><span class="bad">' + esc(e.wrong) + '</span> ← ' + esc(e.right) + ' — ' + esc(e.reason) + '</div>';
+        }).join('') + '</div>';
+    }).join('');
+
+  document.querySelectorAll('.tab').forEach(function (t) {
+    t.onclick = function () {
+      document.querySelectorAll('.tab').forEach(function (x) { x.setAttribute('aria-selected', String(x === t)); });
+      var show = t.dataset.tab;
+      document.getElementById('check').classList.toggle('hidden', show !== 'check');
+      document.getElementById('book').classList.toggle('hidden', show !== 'book');
+    };
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
