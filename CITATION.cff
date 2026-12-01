@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this tool, please cite it as below."
+title: "sahhih (صحّح): a rule-based Arabic spelling corrector"
+abstract: >-
+  A small, dependency-free Arabic spelling corrector that runs entirely in the
+  browser. Every correction carries the rule that produced it and a one-line
+  reason in Arabic, including the vowel-strength comparison behind every hamza.
+authors:
+  - family-names: "أيمن"
+    given-names: "جمال"
+    alias: "Gamal Ayman"
+    orcid: "https://orcid.org/0009-0009-6853-7174"
+    country: EG
+type: software
+license: Apache-2.0
+repository-code: "https://github.com/gamal215/sahhih"
+version: 0.2.0
+date-released: "2026-12-01"
+keywords:
+  - arabic
+  - spelling
+  - orthography
+  - hamza
+  - proofreading
+  - offline
