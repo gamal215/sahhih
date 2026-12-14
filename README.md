@@ -1,5 +1,8 @@
 # sahhih · صحّح
 
+![صَحِّح — تصحيح إملائي عربي بقواعده في المتصفح](assets/screenshot.png)
+
+
 A rule-based Arabic spelling corrector that runs entirely in the browser. Every correction carries the rule that produced it and a one-line reason in Arabic, including the vowel-strength comparison behind every hamza.
 
 No backend, no model, no network. 52.5 KB minified, 9.3 KB gzipped.
